@@ -1,0 +1,6 @@
+# Packaging & transient files
+portfolio-htdocs.zip
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

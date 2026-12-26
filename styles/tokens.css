@@ -1,0 +1,96 @@
+/* ==========================================================================
+   DESIGN TOKENS — Botanical Signal / Obsidian Emerald System
+   Distinct green-first editorial polarity inspired by Swiss brutalist studios
+   ========================================================================== */
+
+:root {
+  /* Polarity Surfaces */
+  --surface-light: #f3f7f2;
+  --surface-light-elev: #e6efe4;
+  --surface-dark: #040a06;
+  --surface-dark-elev: #0a1710;
+  --surface-moss: #0c1f14;
+
+  /* Inks & Contrast-Safe Neutrals (WCAG AA+) */
+  --ink-light: #06130c;
+  --muted-light: #445c4e;
+  --line-light: rgba(6, 19, 12, 0.14);
+
+  --ink-dark: #eaf3ec;
+  --muted-dark: #84a08e;
+  --line-dark: rgba(234, 243, 236, 0.14);
+
+  /* Signal Green Spectrum */
+  --emerald: #00e87b;
+  --emerald-bright: #5cffb0;
+  --emerald-soft: #c2ffdf;
+  --emerald-mid: #16a866;
+  --emerald-deep: #0b5d38;
+  --emerald-forest: #082b1b;
+  --emerald-glow: rgba(0, 232, 123, 0.28);
+  --emerald-tint: rgba(0, 232, 123, 0.08);
+
+  /* Active Hero / Lab Canvas Polarity (swapped by theme toggle) */
+  --hero-bg: var(--surface-light);
+  --hero-bg-elev: var(--surface-light-elev);
+  --hero-ink: var(--ink-light);
+  --hero-muted: var(--muted-light);
+  --hero-line: var(--line-light);
+  --hero-pill-bg: #06130c;
+  --hero-pill-ink: #f3f7f2;
+
+  /* Typography */
+  --font-brand: "Syne", "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-mega: clamp(3.3rem, 11.4vw, 13.5rem);
+  --text-display: clamp(2.15rem, 5.4vw, 5.5rem);
+  --text-h2: clamp(1.8rem, 4.1vw, 4rem);
+  --text-h3: clamp(1.25rem, 2.3vw, 2.25rem);
+  --text-lead: clamp(1.05rem, 1.55vw, 1.55rem);
+  --text-body: clamp(0.96rem, 1.15vw, 1.12rem);
+  --text-meta: clamp(0.68rem, 0.78vw, 0.8rem);
+  --text-micro: 0.6875rem;
+
+  /* Fluid Rhythm & Radii */
+  --gutter: clamp(1.1rem, 2.3vw, 2.5rem);
+  --max-w: 1680px;
+  --space-sm: clamp(1rem, 1.6vw, 1.75rem);
+  --space-md: clamp(2rem, 3.6vw, 4rem);
+  --space-lg: clamp(3.5rem, 7vw, 7.5rem);
+  --space-xl: clamp(5rem, 10.5vw, 11.5rem);
+
+  --radius-sm: 10px;
+  --radius-md: clamp(14px, 1.6vw, 24px);
+  --radius-lg: clamp(18px, 2vw, 30px);
+  --radius-pill: 999px;
+
+  /* Motion Curves */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* Z-Layers */
+  --z-canvas: 1;
+  --z-content: 10;
+  --z-nav: 900;
+  --z-menu: 950;
+  --z-drawer: 980;
+  --z-chat: 990;
+  --z-cursor: 1100;
+  --z-wipe: 1200;
+  --z-loader: 1500;
+}
+
+/* Inverted Nocturne Polarity (Full Obsidian-Emerald Hero) */
+html[data-theme="dark"] {
+  --hero-bg: #040a06;
+  --hero-bg-elev: #0b1911;
+  --hero-ink: #eaf3ec;
+  --hero-muted: #84a08e;
+  --hero-line: rgba(234, 243, 236, 0.14);
+  --hero-pill-bg: #00e87b;
+  --hero-pill-ink: #040a06;
+}

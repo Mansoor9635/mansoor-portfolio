@@ -1,0 +1,28 @@
+# InfinityFree / Apache static portfolio configuration
+DirectoryIndex index.html
+
+# Ensure ES modules and vector logos serve with proper MIME types
+AddType text/javascript .js .mjs
+AddType image/svg+xml .svg
+AddType image/jpeg .jpg .jpeg
+AddType text/css .css
+
+# Enable gzip/deflate compression when available
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml
+</IfModule>
+
+# Browser caching for faster repeat loads
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# After you activate Free SSL in InfinityFree Client Area, uncomment the 3 lines below:
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
