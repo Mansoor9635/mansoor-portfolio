@@ -3,7 +3,7 @@
    Automatically merges live stars, languages, releases & any new public repos
    ========================================================================== */
 
-import { PROFILE, FEATURED_PROJECTS, RELEASES_SNAPSHOT } from "./data.js";
+import { PROFILE, FEATURED_PROJECTS, RELEASES_SNAPSHOT } from "./data.js?v=1.1.0";
 
 const CACHE_KEY = "mansoor9635_gh_cache_v2";
 const CACHE_TTL_MS = 30 * 60 * 1000;

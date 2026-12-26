@@ -12,13 +12,13 @@ AddType text/css .css
   AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml
 </IfModule>
 
-# Browser caching for faster repeat loads
+# Always revalidate HTML, CSS, and JS so updates appear immediately on InfinityFree
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/jpeg "access plus 30 days"
-  ExpiresByType image/svg+xml "access plus 30 days"
-  ExpiresByType text/css "access plus 7 days"
-  ExpiresByType text/javascript "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 1 day"
+  ExpiresByType text/css "access plus 0 seconds"
+  ExpiresByType text/javascript "access plus 0 seconds"
   ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
 
