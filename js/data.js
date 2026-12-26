@@ -254,16 +254,16 @@ export const FEATURED_PROJECTS = [
     title: "Mansoor Portfolio",
     tagline: "This site: emerald WebGL, zero build step.",
     category: "WebGL · Three.js · Vanilla ES Modules",
-    filterTags: ["all", "web"],
+    filterTags: ["all", "web", "releases"],
     year: "©2026",
     stars: 0,
     forks: 0,
     version: "v1.0.0",
     logo: "./assets/logos/mansoor-logo.svg",
-    image: "./assets/ui-craft.jpg",
-    imageAlt: "Architectural jade cutting mat, brushed stylus, and emerald glass lenses",
+    image: "./assets/portfolio-web.svg",
+    imageAlt: "Floating frameless obsidian glass slab glowing with sculpted emerald plasma waves and wireframe icosahedron",
     url: "https://github.com/Mansoor9635/mansoor-portfolio",
-    releaseUrl: "https://mansoor.ifree.page/",
+    releaseUrl: "https://github.com/Mansoor9635/mansoor-portfolio/releases/tag/v1.0.0",
     summary:
       "A high-contrast Botanical Sage & Obsidian Emerald interactive portfolio powered by a custom GLSL hero fluid-reveal shader, Three.js 3D Lab & sculptural collage, live GitHub REST API sync, and SPA history routing.",
     concept:
@@ -299,6 +299,13 @@ export const FEATURED_PROJECTS = [
 ];
 
 export const RELEASES_SNAPSHOT = [
+  {
+    name: "Mansoor Portfolio v1.0.0 — Interactive 3D WebGL Site",
+    tag: "v1.0.0",
+    date: "26 Dec 2026",
+    repo: "mansoor-portfolio",
+    url: "https://github.com/Mansoor9635/mansoor-portfolio/releases/tag/v1.0.0",
+  },
   {
     name: "TubeForge Studio v3.2.1 — Cache Refresh Fix",
     tag: "v3.2.1",
@@ -353,7 +360,12 @@ export const REEL_SLIDES = [
     sub: "TUBEFORGE STUDIO · FASTAPI · YT-DLP · FFMPEG 7.1.1",
   },
   {
-    kicker: "04 / CRAFT & SCALE",
+    kicker: "04 / WEBGL PORTFOLIO",
+    word: "LIVE 3D SPACE",
+    sub: "MANSOOR-PORTFOLIO · THREE.JS · GLSL · MANSOOR.IFREE.PAGE",
+  },
+  {
+    kicker: "05 / CRAFT & SCALE",
     word: "PROMPT × DESIGN",
     sub: "SYED MANSOOR AKHTER · 4TH YEAR CSE · KOLKATA",
   },

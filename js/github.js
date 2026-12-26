@@ -5,7 +5,7 @@
 
 import { PROFILE, FEATURED_PROJECTS, RELEASES_SNAPSHOT } from "./data.js";
 
-const CACHE_KEY = "mansoor9635_gh_cache_v1";
+const CACHE_KEY = "mansoor9635_gh_cache_v2";
 const CACHE_TTL_MS = 30 * 60 * 1000;
 const API_BASE = "https://api.github.com";
 
