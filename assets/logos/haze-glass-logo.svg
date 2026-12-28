@@ -1,17 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" fill="none" role="img" aria-label="Tiered Liquid Glass logo">
   <defs>
-    <linearGradient id="lgBase" x1="10" y1="10" x2="98" y2="98" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#092014" />
+    <linearGradient id="hgOuter" x1="10" y1="8" x2="98" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0b281a" />
       <stop offset="1" stop-color="#040a06" />
     </linearGradient>
-    <linearGradient id="lgPlate" x1="22" y1="24" x2="86" y2="82" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#c2ffdf" stop-opacity="0.9" />
-      <stop offset="1" stop-color="#00e87b" stop-opacity="0.45" />
+    <linearGradient id="hgAccent" x1="18" y1="18" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7dffc3" />
+      <stop offset="0.5" stop-color="#00e87b" />
+      <stop offset="1" stop-color="#0f8f54" />
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="100" height="100" rx="24" fill="url(#lgBase)" stroke="#00e87b" stroke-opacity="0.48" stroke-width="2" />
-  <!-- Stacked rounded frosted liquid-glass planes -->
-  <path d="M54 55L82 67L54 79L26 67L54 55Z" fill="#0b5d38" fill-opacity="0.6" stroke="#00e87b" stroke-opacity="0.55" stroke-width="1.8" stroke-linejoin="round" />
-  <path d="M54 42L82 54L54 66L26 54L54 42Z" fill="#16a866" fill-opacity="0.48" stroke="#5cffb0" stroke-opacity="0.72" stroke-width="1.8" stroke-linejoin="round" />
-  <path d="M54 29L82 41L54 53L26 41L54 29Z" fill="url(#lgPlate)" fill-opacity="0.38" stroke="#c2ffdf" stroke-width="1.8" stroke-linejoin="round" />
+  <rect x="4" y="4" width="100" height="100" rx="26" fill="url(#hgOuter)" stroke="#00e87b" stroke-opacity="0.48" stroke-width="2" />
+  <path d="M26 65L54 78L82 65" stroke="url(#hgAccent)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.55" />
+  <path d="M26 52L54 65L82 52" stroke="url(#hgAccent)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.82" />
+  <path d="M54 24L82 37L54 50L26 37L54 24Z" stroke="url(#hgAccent)" stroke-width="6.5" stroke-linejoin="round" fill="#00e87b" fill-opacity="0.1" />
+  <circle cx="54" cy="37" r="4.5" fill="#eaf3ec" />
 </svg>

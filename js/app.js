@@ -3,11 +3,11 @@
    Interactive Contact Mail Modal, Live GitHub UI, Audio & Custom Cursor
    ========================================================================== */
 
-import { PROFILE, LANGUAGE_COLORS, REEL_SLIDES, FAQS } from "./data.js?v=1.3.0";
-import { getInitialSnapshot, syncLiveGitHub } from "./github.js?v=1.3.0";
-import { initHeroShader } from "./shaders.js?v=1.3.0";
-import { initLabScene } from "./scene-lab.js?v=1.3.0";
-import { initCollageScene } from "./scene-collage.js?v=1.3.0";
+import { PROFILE, LANGUAGE_COLORS, REEL_SLIDES, FAQS } from "./data.js?v=1.4.0";
+import { getInitialSnapshot, syncLiveGitHub } from "./github.js?v=1.4.0";
+import { initHeroShader } from "./shaders.js?v=1.4.0";
+import { initLabScene } from "./scene-lab.js?v=1.4.0";
+import { initCollageScene } from "./scene-collage.js?v=1.4.0";
 
 const BASE_TITLE = "Syed Mansoor Akhter — Prompt Engineer, UI/UX Designer & Engineer";
 const ARROW_SVG = `<svg viewBox="0 0 18 14" fill="none" aria-hidden="true"><path d="M1 7h15M10.5 1.5L16 7l-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -156,10 +156,10 @@ function formatBytesPct(bytes, total) {
 }
 
 function getRepoLogo(repoName) {
-  if (repoName === "ShotSense") return "./assets/logos/shotsense-logo.svg";
-  if (repoName === "prism-pdf-studio") return "./assets/logos/prism-pdf-logo.svg";
-  if (repoName === "tubeforge-studio") return "./assets/logos/tubeforge-logo.svg";
-  return "./assets/logos/mansoor-logo.svg";
+  if (repoName === "ShotSense") return "./assets/logos/shotsense-logo.svg?v=1.4.0";
+  if (repoName === "prism-pdf-studio") return "./assets/logos/prism-pdf-logo.svg?v=1.4.0";
+  if (repoName === "tubeforge-studio") return "./assets/logos/tubeforge-logo.svg?v=1.4.0";
+  return "./assets/logos/mansoor-logo.svg?v=1.4.0";
 }
 
 function renderWorks() {
@@ -174,7 +174,7 @@ function renderWorks() {
   grid.innerHTML = visibleProjects
     .map((p, idx) => {
       const isFeatured = activeFilter === "all" && idx === 0;
-      const logoSrc = p.logo || getRepoLogo(p.repoName);
+      const logoSrc = getRepoLogo(p.repoName);
       const latest = (p.updates || [])[0];
       const tagsHtml = (p.tags || []).slice(0, 3).map((t) => `<span class="work-tag">${t}</span>`).join("");
       const mediaHtml = p.image
@@ -310,7 +310,7 @@ function renderReleases() {
       (r) => `
       <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="proof-row" data-cursor="VIEW ↗">
         <span class="release-row-left">
-          <img class="release-logo" src="${r.logo || getRepoLogo(r.repo)}" alt="" aria-hidden="true" loading="lazy" />
+          <img class="release-logo" src="${getRepoLogo(r.repo)}" alt="" aria-hidden="true" loading="lazy" />
           <span class="release-copy">
             <span class="release-heading">
               <span class="release-repo-tag">${r.projectTitle}</span>
@@ -465,7 +465,7 @@ function showCaseDOM(id, { instant = false } = {}) {
   const content = $("#caseContent");
   if (!drawer || !content) return;
 
-  const logoSrc = p.logo || getRepoLogo(p.repoName);
+  const logoSrc = getRepoLogo(p.repoName);
   const langEntries = Object.entries(p.languages || {}).sort((a, b) => b[1] - a[1]);
   const langTotal = langEntries.reduce((s, [, b]) => s + b, 0);
   const langSummary = langEntries.length
@@ -1032,27 +1032,27 @@ function initCursor() {
     // Do not wrap full-width rows or huge cards as sticky outline
     if (stickyCandidate) {
       const rect = stickyCandidate.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0 && rect.width <= 320 && rect.height <= 90) {
+      if (rect.width > 0 && rect.height > 0 && rect.width <= 360 && rect.height <= 104) {
         if (activeSticky !== stickyCandidate) {
           releaseSticky();
           activeSticky = stickyCandidate;
           activeSticky.classList.add("is-magnetic");
         }
-        const pad = 8;
+        const pad = 18;
         const centerX = rect.left + rect.width * 0.5;
         const centerY = rect.top + rect.height * 0.5;
-        const dx = (mx - centerX) * 0.16;
-        const dy = (my - centerY) * 0.22;
-        const pullX = Math.max(-6, Math.min(6, dx));
-        const pullY = Math.max(-5, Math.min(5, dy));
+        const dx = (mx - centerX) * 0.2;
+        const dy = (my - centerY) * 0.26;
+        const pullX = Math.max(-8, Math.min(8, dx));
+        const pullY = Math.max(-7, Math.min(7, dy));
         activeSticky.style.transform = `translate3d(${pullX.toFixed(1)}px, ${pullY.toFixed(1)}px, 0)`;
 
-        const br = parseFloat(getComputedStyle(stickyCandidate).borderRadius) || 10;
-        tx = centerX + pullX * 0.65;
-        ty = centerY + pullY * 0.65;
+        const br = parseFloat(getComputedStyle(stickyCandidate).borderRadius) || 12;
+        tx = centerX + pullX * 0.72;
+        ty = centerY + pullY * 0.72;
         dot.style.width = `${Math.ceil(rect.width + pad)}px`;
         dot.style.height = `${Math.ceil(rect.height + pad)}px`;
-        dot.style.borderRadius = `${Math.min(br + 4, 999)}px`;
+        dot.style.borderRadius = `${Math.min(br + 7, 999)}px`;
         cursor.classList.add("is-sticky");
         return;
       }
