@@ -57,10 +57,10 @@
   /* Fluid Rhythm & Radii */
   --gutter: clamp(1.1rem, 2.3vw, 2.5rem);
   --max-w: 1680px;
-  --space-sm: clamp(1rem, 1.6vw, 1.75rem);
-  --space-md: clamp(2rem, 3.6vw, 4rem);
-  --space-lg: clamp(3.5rem, 7vw, 7.5rem);
-  --space-xl: clamp(5rem, 10.5vw, 11.5rem);
+  --space-sm: clamp(0.75rem, 1.15vw, 1.25rem);
+  --space-md: clamp(1.25rem, 2.2vw, 2.25rem);
+  --space-lg: clamp(2rem, 3.6vw, 3.5rem);
+  --space-xl: clamp(2.5rem, 4.6vw, 4.5rem);
 
   --radius-sm: 10px;
   --radius-md: clamp(14px, 1.6vw, 24px);

@@ -3,11 +3,11 @@
    Interactive Contact Mail Modal, Live GitHub UI, Audio & Custom Cursor
    ========================================================================== */
 
-import { PROFILE, LANGUAGE_COLORS, REEL_SLIDES, FAQS } from "./data.js?v=1.2.0";
-import { getInitialSnapshot, syncLiveGitHub } from "./github.js?v=1.2.0";
-import { initHeroShader } from "./shaders.js?v=1.2.0";
-import { initLabScene } from "./scene-lab.js?v=1.2.0";
-import { initCollageScene } from "./scene-collage.js?v=1.2.0";
+import { PROFILE, LANGUAGE_COLORS, REEL_SLIDES, FAQS } from "./data.js?v=1.3.0";
+import { getInitialSnapshot, syncLiveGitHub } from "./github.js?v=1.3.0";
+import { initHeroShader } from "./shaders.js?v=1.3.0";
+import { initLabScene } from "./scene-lab.js?v=1.3.0";
+import { initCollageScene } from "./scene-collage.js?v=1.3.0";
 
 const BASE_TITLE = "Syed Mansoor Akhter — Prompt Engineer, UI/UX Designer & Engineer";
 const ARROW_SVG = `<svg viewBox="0 0 18 14" fill="none" aria-hidden="true"><path d="M1 7h15M10.5 1.5L16 7l-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -975,48 +975,116 @@ function initAmbientAudio() {
 }
 
 /* --------------------------------------------------------------------------
-   9. Custom Spring Floating Pill Cursor (Desktop Fine Pointers Only)
+   9. Sticky Magnetic Cursor (Desktop Fine Pointers >= 981px ONLY)
+      Locks smoothly onto buttons/links/pills with subtle magnetic pull;
+      morphs into an action pill over [data-cursor] large media surfaces.
    -------------------------------------------------------------------------- */
 function initCursor() {
-  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const desktopMQ = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 981px)");
+  if (!desktopMQ.matches) return;
   const cursor = $("#customCursor");
+  const dot = cursor?.querySelector(".cursor-dot");
   const label = $("#cursorLabel");
-  if (!cursor || !label) return;
+  if (!cursor || !dot || !label) return;
 
-  let tx = -100;
-  let ty = -100;
-  let cx = -100;
-  let cy = -100;
+  const STICKY_SELECTOR = "a, button, .filter-pill, .pill-btn, .polarity-switch, .nav-logo, .menu-trigger, .assistant-launcher";
+  let mx = -120;
+  let my = -120;
+  let tx = -120;
+  let ty = -120;
+  let cx = -120;
+  let cy = -120;
+  let activeSticky = null;
+
+  function releaseSticky() {
+    if (activeSticky) {
+      activeSticky.style.transform = "";
+      activeSticky.classList.remove("is-magnetic");
+      activeSticky = null;
+    }
+    dot.style.width = "";
+    dot.style.height = "";
+    dot.style.borderRadius = "";
+    cursor.classList.remove("is-sticky");
+  }
+
+  function updateTargetFromPointer(target) {
+    if (!desktopMQ.matches) {
+      cursor.classList.remove("is-visible");
+      releaseSticky();
+      return;
+    }
+
+    const pillTarget = target?.closest?.("[data-cursor]");
+    const stickyCandidate = target?.closest?.(STICKY_SELECTOR);
+
+    if (pillTarget && !stickyCandidate?.classList.contains("lab-mode-btn")) {
+      releaseSticky();
+      label.textContent = pillTarget.dataset.cursor;
+      cursor.classList.add("is-pill");
+      tx = mx;
+      ty = my;
+      return;
+    }
+
+    cursor.classList.remove("is-pill");
+
+    // Do not wrap full-width rows or huge cards as sticky outline
+    if (stickyCandidate) {
+      const rect = stickyCandidate.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0 && rect.width <= 320 && rect.height <= 90) {
+        if (activeSticky !== stickyCandidate) {
+          releaseSticky();
+          activeSticky = stickyCandidate;
+          activeSticky.classList.add("is-magnetic");
+        }
+        const pad = 8;
+        const centerX = rect.left + rect.width * 0.5;
+        const centerY = rect.top + rect.height * 0.5;
+        const dx = (mx - centerX) * 0.16;
+        const dy = (my - centerY) * 0.22;
+        const pullX = Math.max(-6, Math.min(6, dx));
+        const pullY = Math.max(-5, Math.min(5, dy));
+        activeSticky.style.transform = `translate3d(${pullX.toFixed(1)}px, ${pullY.toFixed(1)}px, 0)`;
+
+        const br = parseFloat(getComputedStyle(stickyCandidate).borderRadius) || 10;
+        tx = centerX + pullX * 0.65;
+        ty = centerY + pullY * 0.65;
+        dot.style.width = `${Math.ceil(rect.width + pad)}px`;
+        dot.style.height = `${Math.ceil(rect.height + pad)}px`;
+        dot.style.borderRadius = `${Math.min(br + 4, 999)}px`;
+        cursor.classList.add("is-sticky");
+        return;
+      }
+    }
+
+    releaseSticky();
+    tx = mx;
+    ty = my;
+  }
 
   window.addEventListener(
     "pointermove",
     (e) => {
-      tx = e.clientX;
-      ty = e.clientY;
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      mx = e.clientX;
+      my = e.clientY;
       cursor.classList.add("is-visible");
-
-      const pillTarget = e.target.closest?.("[data-cursor]");
-      const linkTarget = e.target.closest?.("a, button, input, textarea");
-
-      if (pillTarget) {
-        label.textContent = pillTarget.dataset.cursor;
-        cursor.classList.add("is-pill");
-        cursor.classList.remove("is-link");
-      } else if (linkTarget) {
-        cursor.classList.add("is-link");
-        cursor.classList.remove("is-pill");
-      } else {
-        cursor.classList.remove("is-pill", "is-link");
-      }
+      updateTargetFromPointer(e.target);
     },
     { passive: true }
   );
 
-  document.addEventListener("pointerleave", () => cursor.classList.remove("is-visible"));
+  window.addEventListener("scroll", () => releaseSticky(), { passive: true });
+  document.addEventListener("pointerleave", () => {
+    releaseSticky();
+    cursor.classList.remove("is-visible");
+  });
 
   function loop() {
-    cx += (tx - cx) * 0.16;
-    cy += (ty - cy) * 0.16;
+    const ease = activeSticky ? 0.24 : 0.18;
+    cx += (tx - cx) * ease;
+    cy += (ty - cy) * ease;
     cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
     requestAnimationFrame(loop);
   }
