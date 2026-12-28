@@ -16,7 +16,8 @@ Interactive 3D developer & design portfolio for **Syed Mansoor Akhter** (`@Manso
   - **Hero Fluid-Reveal Shader** (`js/shaders.js`): Domain-warped emerald plasma revealed through the `MANSOOR.` wordmark under pointer/touch.
   - **Interactive 3D Lab** (`js/scene-lab.js`): Three.js `0.170.0` sculpture with drag inertia and **Morph / Crystal / Wire** shader modes (with 2D canvas fallback).
   - **3D Sculptural Collage** (`js/scene-collage.js`): Five floating emerald glass, obsidian chrome, and wireframe polyhedra responding to pointer tilt.
-- **Live GitHub Integration** (`js/github.js`, `js/data.js`): Instant 0ms boot from a verified snapshot, followed by silent 30-minute cached sync of repos, stars, language bytes, releases, and any newly published repos from `@Mansoor9635`.
+- **Live GitHub Integration** (`js/github.js`, `js/data.js`): Instant 0ms boot from a verified snapshot (including **ShotSense**, **TubeForge Studio**, **PrismPDF Studio**, **Mansoor Portfolio**, and **Mansoor9635**), followed by silent 30-minute cached sync of repos, stars, language bytes, releases, and recent commit logs from `@Mansoor9635`.
+- **Minimal Projects Grid & Update Logs** (`styles/sections.css`, `js/app.js`): Clean 2-column balanced cards (1 featured wide lead card + uniform aligned rows, `1fr` on mobile) with platform filters (`All`, `Desktop`, `Android`, `Web`), a filterable cross-project **Update Logs** section, and per-project changelog timelines inside every Case Study Drawer.
 - **SPA History Routing & Interactive UX** (`js/app.js`):
   - Full `popstate` / `hashchange` routing (`#case/<id>`, `#contact`, `#menu`, `#ask`, and section anchors) so browser **Back / Forward** buttons work seamlessly.
   - Case study curtain-wipe drawer, emerald-matched real project SVG logos, direct email modal with one-click Copy & draft composer, local **Ask Mansoor** guide, and optional Web Audio ambient drone.

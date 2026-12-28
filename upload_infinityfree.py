@@ -28,12 +28,15 @@ FILES_TO_UPLOAD = [
     "assets/atelier-scene.jpg",
     "assets/devops-node.jpg",
     "assets/liquid-glass.jpg",
+    "assets/portfolio-web.svg",
     "assets/prism-pdf.jpg",
+    "assets/shotsense-poster.svg",
     "assets/tubeforge.jpg",
     "assets/ui-craft.jpg",
     "assets/logos/haze-glass-logo.svg",
     "assets/logos/mansoor-logo.svg",
     "assets/logos/prism-pdf-logo.svg",
+    "assets/logos/shotsense-logo.svg",
     "assets/logos/tubeforge-logo.svg",
 ]
 

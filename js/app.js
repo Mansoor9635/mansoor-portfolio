@@ -3,17 +3,19 @@
    Interactive Contact Mail Modal, Live GitHub UI, Audio & Custom Cursor
    ========================================================================== */
 
-import { PROFILE, LANGUAGE_COLORS, REEL_SLIDES, FAQS } from "./data.js?v=1.1.0";
-import { getInitialSnapshot, syncLiveGitHub } from "./github.js?v=1.1.0";
-import { initHeroShader } from "./shaders.js?v=1.1.0";
-import { initLabScene } from "./scene-lab.js?v=1.1.0";
-import { initCollageScene } from "./scene-collage.js?v=1.1.0";
+import { PROFILE, LANGUAGE_COLORS, REEL_SLIDES, FAQS } from "./data.js?v=1.2.0";
+import { getInitialSnapshot, syncLiveGitHub } from "./github.js?v=1.2.0";
+import { initHeroShader } from "./shaders.js?v=1.2.0";
+import { initLabScene } from "./scene-lab.js?v=1.2.0";
+import { initCollageScene } from "./scene-collage.js?v=1.2.0";
 
 const BASE_TITLE = "Syed Mansoor Akhter — Prompt Engineer, UI/UX Designer & Engineer";
 const ARROW_SVG = `<svg viewBox="0 0 18 14" fill="none" aria-hidden="true"><path d="M1 7h15M10.5 1.5L16 7l-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 let appState = getInitialSnapshot();
 let activeFilter = "all";
+let activeLogFilter = "all";
+let showAllLogs = false;
 let currentCaseId = null;
 let wipeToken = 0;
 let wipeTimers = [];
@@ -154,6 +156,7 @@ function formatBytesPct(bytes, total) {
 }
 
 function getRepoLogo(repoName) {
+  if (repoName === "ShotSense") return "./assets/logos/shotsense-logo.svg";
   if (repoName === "prism-pdf-studio") return "./assets/logos/prism-pdf-logo.svg";
   if (repoName === "tubeforge-studio") return "./assets/logos/tubeforge-logo.svg";
   return "./assets/logos/mansoor-logo.svg";
@@ -165,53 +168,49 @@ function renderWorks() {
   if (!grid) return;
 
   const projects = appState.projects;
-  if (countEl) countEl.textContent = `( · ${String(projects.length).padStart(2, "0")} · )`;
+  const visibleProjects = projects.filter((p) => activeFilter === "all" || (p.filterTags || []).includes(activeFilter));
+  if (countEl) countEl.textContent = `( · ${String(visibleProjects.length).padStart(2, "0")} · )`;
 
-  grid.innerHTML = projects
-    .map((p) => {
-      const match = activeFilter === "all" || (p.filterTags || []).includes(activeFilter);
-      const topLangs = Object.keys(p.languages || {}).slice(0, 3).join(" · ") || "UI/UX · Stack";
+  grid.innerHTML = visibleProjects
+    .map((p, idx) => {
+      const isFeatured = activeFilter === "all" && idx === 0;
       const logoSrc = p.logo || getRepoLogo(p.repoName);
+      const latest = (p.updates || [])[0];
+      const tagsHtml = (p.tags || []).slice(0, 3).map((t) => `<span class="work-tag">${t}</span>`).join("");
       const mediaHtml = p.image
         ? `<img src="${p.image}" alt="${p.imageAlt || p.title}" loading="lazy" decoding="async" />`
         : `<div class="work-poster-fallback">
              <span class="mono" style="color:var(--emerald)">${p.index} · LIVE REPO</span>
              <span class="poster-title">${p.title}</span>
-             <span class="mono mono-muted">${topLangs}</span>
+             <span class="mono mono-muted">${p.platform || "GitHub"}</span>
            </div>`;
 
       return `
-        <article class="work-card ${match ? "" : "is-hidden"}" data-slot="${p.slot}" data-project-id="${p.id}">
-          <div class="work-card-head">
-            <div class="work-card-eyebrow">
-              <span>${p.repoName}</span>
-              <span class="work-idx">${p.index}</span>
-            </div>
-            <div class="work-card-title-row">
-              <div class="work-logo-badge">
-                <img src="${logoSrc}" alt="${p.title} logo" loading="lazy" />
-              </div>
-              <h3 class="work-card-title">${p.tagline}</h3>
-            </div>
-          </div>
-          <button type="button" class="work-media-btn" data-open-case="${p.id}" data-cursor="EXPLORE →" aria-label="Open case study for ${p.title}">
-            <div class="work-media-inner">
-              ${mediaHtml}
-              <div class="work-media-overlay">
-                <span class="work-chip">
-                  <img class="work-chip-logo" src="${logoSrc}" alt="" aria-hidden="true" />
-                  <span>${p.title}</span>
-                </span>
-                <span class="work-chip work-chip--emerald">${p.version} · ★ ${p.stars}</span>
-              </div>
-            </div>
+        <article class="work-card ${isFeatured ? "work-card--featured" : ""}" data-project-id="${p.id}">
+          <button type="button" class="work-media-btn" data-open-case="${p.id}" data-cursor="DETAILS →" aria-label="Open details and update logs for ${p.title}">
+            <div class="work-media-inner">${mediaHtml}</div>
           </button>
-          <div class="work-card-foot">
-            <p class="work-card-desc">${p.summary}</p>
-            <div class="work-card-meta">
-              <span>${p.category}</span>
-              <span>·</span>
-              <span>${topLangs}</span>
+          <div class="work-body">
+            <div class="work-card-top">
+              <div class="work-card-identity">
+                <div class="work-logo-badge"><img src="${logoSrc}" alt="${p.title} logo" loading="lazy" /></div>
+                <h3 class="work-card-title">${p.title}</h3>
+              </div>
+              <span class="work-ver-pill">${p.version}</span>
+            </div>
+            <p class="work-card-desc">${p.tagline}</p>
+            <div class="work-tags">${tagsHtml}</div>
+            ${
+              latest
+                ? `<div class="work-card-latest">Latest (${latest.tag}): ${latest.title} <span>· ${latest.date}</span></div>`
+                : ""
+            }
+            <div class="work-card-actions">
+              <span class="work-meta-mini">★ ${p.stars} · ${p.updatedAt || p.year}</span>
+              <div class="work-action-group">
+                <button type="button" class="work-action-btn" data-open-case="${p.id}">Details →</button>
+                <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="work-action-link">GitHub ↗</a>
+              </div>
             </div>
           </div>
         </article>
@@ -272,15 +271,53 @@ function renderTelemetry() {
 }
 
 function renderReleases() {
+  const filtersEl = $("#logFilters");
   const list = $("#releasesList");
+  const moreWrap = $("#logsMoreWrap");
   if (!list) return;
-  list.innerHTML = appState.releases
+
+  const logs = appState.updateLogs || [];
+  const repoChoices = [
+    { key: "all", label: "All" },
+    ...appState.projects.map((p) => ({
+      key: p.repoName,
+      label: p.title.replace(" Studio", "").replace("Mansoor ", ""),
+    })),
+  ];
+
+  if (filtersEl) {
+    filtersEl.innerHTML = repoChoices
+      .map(
+        (c) =>
+          `<button type="button" class="filter-pill ${activeLogFilter === c.key ? "is-active" : ""}" data-log-filter="${c.key}">${c.label}</button>`
+      )
+      .join("");
+    $$("[data-log-filter]", filtersEl).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeLogFilter = btn.dataset.logFilter;
+        showAllLogs = false;
+        renderReleases();
+      });
+    });
+  }
+
+  const filtered = activeLogFilter === "all" ? logs : logs.filter((l) => l.repo === activeLogFilter);
+  const limit = showAllLogs ? filtered.length : 8;
+  const shown = filtered.slice(0, limit);
+
+  list.innerHTML = shown
     .map(
       (r) => `
       <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="proof-row" data-cursor="VIEW ↗">
         <span class="release-row-left">
-          <img class="release-logo" src="${getRepoLogo(r.repo)}" alt="" aria-hidden="true" loading="lazy" />
-          <span class="proof-row-name">${r.name}</span>
+          <img class="release-logo" src="${r.logo || getRepoLogo(r.repo)}" alt="" aria-hidden="true" loading="lazy" />
+          <span class="release-copy">
+            <span class="release-heading">
+              <span class="release-repo-tag">${r.projectTitle}</span>
+              <span class="proof-row-name">${r.title}</span>
+            </span>
+            ${r.note ? `<span class="release-note">${r.note}</span>` : ""}
+          </span>
         </span>
         <span class="proof-row-meta">
           <span>${r.tag}</span>
@@ -291,6 +328,20 @@ function renderReleases() {
     `
     )
     .join("");
+
+  if (moreWrap) {
+    if (filtered.length > 8) {
+      moreWrap.innerHTML = `<button type="button" class="filter-pill" id="toggleLogsBtn">${
+        showAllLogs ? "Show fewer updates" : `Show all ${filtered.length} updates`
+      }</button>`;
+      $("#toggleLogsBtn", moreWrap)?.addEventListener("click", () => {
+        showAllLogs = !showAllLogs;
+        renderReleases();
+      });
+    } else {
+      moreWrap.innerHTML = "";
+    }
+  }
 }
 
 function renderFaqs() {
@@ -470,6 +521,31 @@ function showCaseDOM(id, { instant = false } = {}) {
             .join("")}
         </ul>
       </div>
+      ${
+        (p.updates || []).length
+          ? `<div class="case-detail-grid">
+              <div class="case-detail-label">( Update Log )</div>
+              <ul class="case-log-list">
+                ${p.updates
+                  .map(
+                    (u) => `
+                  <li class="case-log-item">
+                    <div class="case-log-main">
+                      <span class="case-log-title">${u.title}</span>
+                      ${u.note ? `<span class="case-log-note">${u.note}</span>` : ""}
+                    </div>
+                    <div class="case-log-meta">
+                      <span>${u.tag}</span>
+                      <span>${u.date}</span>
+                      <a href="${u.url}" target="_blank" rel="noopener noreferrer">↗</a>
+                    </div>
+                  </li>`
+                  )
+                  .join("")}
+              </ul>
+            </div>`
+          : ""
+      }
       <div class="case-next-band">
         <div>
           <div class="case-detail-label" style="margin-bottom:0.5rem">( Next project )</div>
@@ -952,6 +1028,9 @@ function initCursor() {
    -------------------------------------------------------------------------- */
 function answerQuestion(q) {
   const s = q.toLowerCase();
+  if (s.includes("shot") || s.includes("snip") || s.includes("screen") || s.includes("record") || s.includes("dxgi")) {
+    return `ShotSense (v1.0.7) is Mansoor's newest flagship project—a Liquid Glass Windows 10/11 screenshot, HDR-to-sRGB LUT, OCR, redaction, and 60 fps screen recording toolkit built in C# / .NET 8, DXGI 1.2 D3D11, and HLSL shaders. It shipped 8 releases on 27 Dec 2026 (v1.0.0 → v1.0.7).`;
+  }
   if (s.includes("portfolio") || s.includes("website") || s.includes("this site") || s.includes("shader")) {
     return `This portfolio (github.com/Mansoor9635/mansoor-portfolio) is built with zero-build HTML, CSS, and ES Modules—featuring a custom GLSL emerald fluid hero shader, Three.js 3D Lab & sculptural collage, live GitHub sync, SPA Back/Forward routing, and an optional Web Audio ambient pad.`;
   }

@@ -1,11 +1,11 @@
 /* ==========================================================================
    LIVE GITHUB SYNC — Instant snapshot boot + silent 30-min cached refresh
-   Automatically merges live stars, languages, releases & any new public repos
+   Merges repos, stars, languages, releases & commit logs across ALL repos.
    ========================================================================== */
 
-import { PROFILE, FEATURED_PROJECTS, RELEASES_SNAPSHOT } from "./data.js?v=1.1.0";
+import { PROFILE, FEATURED_PROJECTS } from "./data.js?v=1.2.0";
 
-const CACHE_KEY = "mansoor9635_gh_cache_v2";
+const CACHE_KEY = "mansoor9635_gh_cache_v3";
 const CACHE_TTL_MS = 30 * 60 * 1000;
 const API_BASE = "https://api.github.com";
 
@@ -22,22 +22,61 @@ function formatShortDate(iso) {
   }
 }
 
+function summarizeMarkdownLine(body) {
+  if (!body) return "";
+  const lines = String(body).replace(/\r/g, "").split("\n");
+  for (const raw of lines) {
+    const line = raw.replace(/^[#*>\-\s`]+/, "").replace(/\*+/g, "").replace(/`/g, "").trim();
+    if (!line || line.length < 18) continue;
+    if (/^download/i.test(line) || /^sha-256/i.test(line) || /^what'?s/i.test(line) || /^highlights/i.test(line)) continue;
+    return line.length > 130 ? `${line.slice(0, 127).trim()}...` : line;
+  }
+  return "";
+}
+
+function buildAllLogs(projects) {
+  const logs = [];
+  for (const p of projects) {
+    for (const u of p.updates || []) {
+      logs.push({
+        repo: p.repoName,
+        projectTitle: p.title,
+        logo: p.logo,
+        tag: u.tag,
+        title: u.title,
+        note: u.note || "",
+        date: u.date || "",
+        ts: u.ts || Date.parse(u.date || 0) || 0,
+        type: u.type || "release",
+        url: u.url || p.url,
+      });
+    }
+  }
+  logs.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  return logs;
+}
+
 export function getInitialSnapshot() {
-  const totalStars = FEATURED_PROJECTS
-    .filter((p) => !p.id.startsWith("haze-"))
-    .reduce((sum, p) => sum + (p.stars || 0), 0);
+  const projects = FEATURED_PROJECTS.map((p) => ({
+    ...p,
+    languages: { ...p.languages },
+    updates: (p.updates || []).map((u) => ({ ...u, ts: Date.parse(u.date || 0) || 0 })),
+  }));
+  const allLogs = buildAllLogs(projects);
+  const totalStars = projects.reduce((sum, p) => sum + (p.stars || 0), 0);
+  const releaseCount = allLogs.filter((l) => l.type === "release").length;
 
   return {
     source: "snapshot",
     profile: { ...PROFILE },
-    projects: FEATURED_PROJECTS.map((p) => ({ ...p, languages: { ...p.languages } })),
-    releases: RELEASES_SNAPSHOT.map((r) => ({ ...r })),
+    projects,
+    updateLogs: allLogs,
     stats: {
       publicRepos: PROFILE.publicRepos,
       totalStars,
-      shippedReleases: RELEASES_SNAPSHOT.length,
+      shippedReleases: releaseCount,
     },
-    languageTotals: aggregateLanguages(FEATURED_PROJECTS),
+    languageTotals: aggregateLanguages(projects),
   };
 }
 
@@ -92,7 +131,7 @@ export async function syncLiveGitHub(onUpdate) {
   }
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 7000);
+  const timer = setTimeout(() => controller.abort(), 8000);
 
   try {
     const [user, repos] = await Promise.all([
@@ -103,89 +142,136 @@ export async function syncLiveGitHub(onUpdate) {
     if (!Array.isArray(repos)) throw new Error("Invalid repos payload");
 
     const repoMap = new Map(repos.map((r) => [r.name, r]));
+    const activeRepos = repos.filter((r) => !r.fork).slice(0, 10);
 
-    // Fetch languages & releases for non-profile repos in parallel
-    const activeRepos = repos.filter((r) => r.name !== PROFILE.username && !r.fork).slice(0, 8);
     const metaResults = await Promise.allSettled(
       activeRepos.map(async (r) => {
-        const [langs, rels] = await Promise.all([
+        const [langs, rels, commits] = await Promise.all([
           fetchJson(`${API_BASE}/repos/${r.full_name}/languages`, controller.signal).catch(() => ({})),
-          fetchJson(`${API_BASE}/repos/${r.full_name}/releases?per_page=4`, controller.signal).catch(() => []),
+          fetchJson(`${API_BASE}/repos/${r.full_name}/releases?per_page=8`, controller.signal).catch(() => []),
+          fetchJson(`${API_BASE}/repos/${r.full_name}/commits?per_page=4`, controller.signal).catch(() => []),
         ]);
-        return { name: r.name, langs, rels };
+        return { name: r.name, langs, rels, commits };
       })
     );
 
     const langMap = new Map();
-    const liveReleases = [];
+    const relMap = new Map();
+    const commitMap = new Map();
 
     for (const res of metaResults) {
       if (res.status !== "fulfilled") continue;
-      const { name, langs, rels } = res.value;
+      const { name, langs, rels, commits } = res.value;
       if (langs && typeof langs === "object") langMap.set(name, langs);
       if (Array.isArray(rels)) {
-        for (const rel of rels) {
-          liveReleases.push({
-            name: rel.name || `${name} ${rel.tag_name}`,
-            tag: rel.tag_name,
-            date: formatShortDate(rel.published_at || rel.created_at),
-            publishedTs: Date.parse(rel.published_at || rel.created_at || 0) || 0,
-            repo: name,
-            url: rel.html_url,
-          });
-        }
+        relMap.set(
+          name,
+          rels.map((rel) => {
+            const iso = rel.published_at || rel.created_at || "";
+            return {
+              tag: rel.tag_name,
+              title: (rel.name || `${name} ${rel.tag_name}`).replace(/^[^—]+—\s*/, "").trim() || rel.tag_name,
+              note: summarizeMarkdownLine(rel.body),
+              date: formatShortDate(iso),
+              ts: Date.parse(iso) || 0,
+              type: "release",
+              url: rel.html_url,
+            };
+          })
+        );
+      }
+      if (Array.isArray(commits)) {
+        commitMap.set(
+          name,
+          commits.map((c) => {
+            const iso = c.commit?.author?.date || "";
+            const msg = String(c.commit?.message || "").split(/\r?\n/)[0].trim();
+            return {
+              tag: String(c.sha || "").slice(0, 7),
+              title: msg || "Repository update",
+              note: "Latest commit on main branch.",
+              date: formatShortDate(iso),
+              ts: Date.parse(iso) || 0,
+              type: "commit",
+              url: c.html_url,
+            };
+          })
+        );
       }
     }
 
-    // Merge curated featured cards with live stats
     const mergedProjects = FEATURED_PROJECTS.map((item) => {
       const live = repoMap.get(item.repoName);
-      if (!live) return { ...item };
+      if (!live) return { ...item, updates: (item.updates || []).map((u) => ({ ...u, ts: Date.parse(u.date || 0) || 0 })) };
+
       const liveLangs = langMap.get(item.repoName);
-      const repoRels = liveReleases.filter((r) => r.repo === item.repoName);
+      const liveRels = relMap.get(item.repoName) || [];
+      const liveCommits = commitMap.get(item.repoName) || [];
+
+      // Prefer live releases when present; add top commit only when repo has no releases or newer commit
+      let updates = [];
+      if (liveRels.length) {
+        updates = [...liveRels];
+        const newestRelTs = liveRels[0]?.ts || 0;
+        const newerCommits = liveCommits.filter((c) => c.ts > newestRelTs + 3600 * 1000 && !/^docs:/i.test(c.title));
+        updates = [...newerCommits.slice(0, 2), ...updates];
+      } else if (liveCommits.length) {
+        updates = liveCommits.slice(0, 3);
+      } else {
+        updates = (item.updates || []).map((u) => ({ ...u, ts: Date.parse(u.date || 0) || 0 }));
+      }
+
+      const topVer = liveRels[0]?.tag || item.version;
       return {
         ...item,
         stars: live.stargazers_count ?? item.stars,
         forks: live.forks_count ?? item.forks,
-        version: item.id === "haze-glass-engine" ? item.version : repoRels[0]?.tag || item.version,
-        releaseUrl: repoRels[0]?.url || item.releaseUrl,
+        version: topVer,
+        updatedAt: formatShortDate(live.pushed_at || live.updated_at) || item.updatedAt,
+        releaseUrl: liveRels[0]?.url || item.releaseUrl,
         languages: liveLangs && Object.keys(liveLangs).length ? liveLangs : { ...item.languages },
+        updates,
       };
     });
 
-    // Append any newly published public repos automatically
+    // Automatically append any newly published public repos
     const knownNames = new Set(FEATURED_PROJECTS.map((p) => p.repoName));
-    let extraIdx = 4;
+    let extraIdx = mergedProjects.length + 1;
     for (const r of repos) {
       if (knownNames.has(r.name) || r.fork) continue;
       const liveLangs = langMap.get(r.name) || (r.language ? { [r.language]: 1 } : {});
-      const topLang = (r.language || "").toLowerCase();
+      const liveRels = relMap.get(r.name) || [];
+      const liveCommits = commitMap.get(r.name) || [];
+      const updates = liveRels.length ? liveRels : liveCommits.slice(0, 3);
+
       mergedProjects.push({
-        id: `gh-${r.name}`,
+        id: `gh-${r.name.toLowerCase()}`,
         repoName: r.name,
-        index: `W'0${extraIdx}`,
-        slot: "extra",
+        index: String(extraIdx).padStart(2, "0"),
         title: r.name.replace(/[-_]+/g, " "),
-        tagline: r.description || "Open-source project from GitHub.",
-        category: `${r.language || "Code"} · GitHub Repository`,
-        filterTags: ["all", topLang].filter(Boolean),
+        tagline: r.description || "Open-source project on GitHub.",
+        platform: r.language || "GitHub",
+        filterTags: ["all", "web"],
+        tags: [r.language || "Code", "GitHub"],
         year: `©${new Date(r.pushed_at || r.created_at).getFullYear()}`,
         stars: r.stargazers_count || 0,
         forks: r.forks_count || 0,
-        version: "Live",
+        version: liveRels[0]?.tag || "Live",
+        updatedAt: formatShortDate(r.pushed_at || r.updated_at),
         logo: "./assets/logos/mansoor-logo.svg",
         image: null,
         imageAlt: `${r.name} poster`,
         url: r.html_url,
-        releaseUrl: r.html_url,
+        releaseUrl: liveRels[0]?.url || r.html_url,
         summary: r.description || "Live repository fetched directly from @Mansoor9635 on GitHub.",
-        concept: "Automatically surfaced through the portfolio's real-time GitHub API sync layer.",
+        concept: "Automatically surfaced via the portfolio's live GitHub REST API sync.",
         highlights: [
-          { label: "Primary Language", text: r.language || "Mixed" },
-          { label: "GitHub Stars", text: `${r.stargazers_count || 0} stars · ${r.forks_count || 0} forks` },
+          { label: "Language", text: r.language || "Mixed" },
+          { label: "Community", text: `${r.stargazers_count || 0} stars · ${r.forks_count || 0} forks` },
           { label: "Last Updated", text: formatShortDate(r.pushed_at || r.updated_at) },
         ],
         languages: liveLangs,
+        updates,
         links: [
           { label: "View Repository", url: r.html_url },
           ...(r.homepage ? [{ label: "Live Demo", url: r.homepage }] : []),
@@ -194,25 +280,25 @@ export async function syncLiveGitHub(onUpdate) {
       extraIdx += 1;
     }
 
-    liveReleases.sort((a, b) => (b.publishedTs || 0) - (a.publishedTs || 0));
-    const finalReleases = liveReleases.length ? liveReleases.slice(0, 6) : RELEASES_SNAPSHOT;
+    const updateLogs = buildAllLogs(mergedProjects);
     const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+    const shippedReleases = updateLogs.filter((l) => l.type === "release").length;
 
     const payload = {
       source: "live",
       profile: {
         ...PROFILE,
-        publicRepos: user.public_repos ?? PROFILE.publicRepos,
+        publicRepos: user.public_repos ?? repos.length,
         followers: user.followers ?? PROFILE.followers,
         following: user.following ?? PROFILE.following,
         avatar: user.avatar_url || PROFILE.avatar,
       },
       projects: mergedProjects,
-      releases: finalReleases,
+      updateLogs,
       stats: {
         publicRepos: user.public_repos ?? repos.length,
         totalStars,
-        shippedReleases: finalReleases.length,
+        shippedReleases,
       },
       languageTotals: aggregateLanguages(mergedProjects),
     };

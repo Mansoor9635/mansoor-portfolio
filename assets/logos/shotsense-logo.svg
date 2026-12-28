@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" fill="none" role="img" aria-label="ShotSense logo">
+  <defs>
+    <linearGradient id="ssOuter" x1="10" y1="8" x2="98" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0b281a" />
+      <stop offset="1" stop-color="#040a06" />
+    </linearGradient>
+    <linearGradient id="ssAccent" x1="18" y1="18" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7dffc3" />
+      <stop offset="0.5" stop-color="#00e87b" />
+      <stop offset="1" stop-color="#0f8f54" />
+    </linearGradient>
+  </defs>
+  <!-- Exact ShotSense rounded obsidian squircle -->
+  <rect x="4" y="4" width="100" height="100" rx="26" fill="url(#ssOuter)" stroke="#00e87b" stroke-opacity="0.48" stroke-width="2" />
+  <!-- Exact 4 thick viewfinder corner brackets re-toned to Signal Emerald -->
+  <path d="M22 36V22H36" stroke="url(#ssAccent)" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter" />
+  <path d="M72 22H86V36" stroke="url(#ssAccent)" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter" />
+  <path d="M86 72V86H72" stroke="url(#ssAccent)" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter" />
+  <path d="M36 86H22V72" stroke="url(#ssAccent)" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter" />
+  <!-- Centered iris capture ring + bright shutter core -->
+  <circle cx="54" cy="54" r="14" stroke="url(#ssAccent)" stroke-width="7.5" fill="none" />
+  <circle cx="54" cy="54" r="5.5" fill="#eaf3ec" />
+</svg>

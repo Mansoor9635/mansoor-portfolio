@@ -6,7 +6,7 @@
     <title>Syed Mansoor Akhter — Prompt Engineer, UI/UX Designer &amp; Engineer</title>
     <meta
       name="description"
-      content="Portfolio of Syed Mansoor Akhter (@Mansoor9635): 4th-year B.Tech CSE student, Prompt Engineer, UI/UX designer, Windows &amp; Android engineer, creator of PrismPDF Studio and TubeForge Studio."
+      content="Portfolio of Syed Mansoor Akhter (@Mansoor9635): 4th-year B.Tech CSE student, Prompt Engineer, UI/UX designer &amp; engineer — creator of ShotSense, PrismPDF Studio, and TubeForge Studio."
     />
     <meta name="theme-color" content="#040a06" />
     <link rel="canonical" href="https://mansoor.ifree.page/" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="Syed Mansoor Akhter — Prompt Engineer, UI/UX Designer &amp; Engineer" />
     <meta
       property="og:description"
-      content="Interactive 3D portfolio showcasing PrismPDF Studio, TubeForge Studio, and live GitHub releases from @Mansoor9635."
+      content="Interactive 3D portfolio showcasing ShotSense, PrismPDF Studio, TubeForge Studio, and live GitHub update logs from @Mansoor9635."
     />
     <meta property="og:image" content="https://mansoor.ifree.page/assets/prism-pdf.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -23,7 +23,7 @@
     <meta name="twitter:title" content="Syed Mansoor Akhter — Prompt Engineer, UI/UX Designer &amp; Engineer" />
     <meta
       name="twitter:description"
-      content="Interactive 3D portfolio showcasing PrismPDF Studio, TubeForge Studio, and live GitHub releases from @Mansoor9635."
+      content="Interactive 3D portfolio showcasing ShotSense, PrismPDF Studio, TubeForge Studio, and live GitHub update logs from @Mansoor9635."
     />
     <meta name="twitter:image" content="https://mansoor.ifree.page/assets/prism-pdf.jpg" />
 
@@ -42,9 +42,9 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23040a06'/%3E%3Ctext x='50%25' y='56%25' font-family='sans-serif' font-weight='900' font-size='34' fill='%2300e87b' text-anchor='middle' dominant-baseline='middle'%3EM'%3C/text%3E%3C/svg%3E"
     />
 
-    <link rel="stylesheet" href="./styles/tokens.css?v=1.1.0" />
-    <link rel="stylesheet" href="./styles/base.css?v=1.1.0" />
-    <link rel="stylesheet" href="./styles/sections.css?v=1.1.0" />
+    <link rel="stylesheet" href="./styles/tokens.css?v=1.2.0" />
+    <link rel="stylesheet" href="./styles/base.css?v=1.2.0" />
+    <link rel="stylesheet" href="./styles/sections.css?v=1.2.0" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -99,10 +99,10 @@
       </a>
       <div class="nav-right">
         <nav class="nav-quick" aria-label="Quick navigation">
-          <a href="#works">Works</a>
+          <a href="#works">Projects</a>
           <a href="#lab">3D Lab</a>
           <a href="#about">About</a>
-          <a href="#releases">Releases</a>
+          <a href="#releases">Updates</a>
         </nav>
         <button
           type="button"
@@ -244,25 +244,26 @@
         </div>
       </section>
 
-      <!-- 3. SELECTED WORKS — Obsidian Asymmetric 12-Col Grid -->
+      <!-- 3. PROJECTS — Minimal, Clear 2-Column Grid -->
       <section class="section-works" id="works" aria-label="Selected GitHub Projects">
         <div class="container">
           <div class="works-word-row">
-            <span>w · o · r · k · s</span>
+            <span>p · r · o · j · e · c · t · s</span>
             <span class="mono mono-muted">@Mansoor9635</span>
           </div>
 
           <div class="works-header">
-            <h2 class="works-title reveal-group">
-              <span class="reveal-line"><span>Good software runs.</span></span>
-              <span class="reveal-line" data-delay="1"><span>Great software feels inevitable.</span></span>
-            </h2>
-            <div class="works-filters" role="group" aria-label="Filter projects by technology">
+            <div>
+              <h2 class="works-title reveal-group">
+                <span class="reveal-line"><span>Selected projects.</span></span>
+              </h2>
+              <p class="works-subtitle">Open-source apps built to run fast, offline, and clean. Click any card for highlights and full update logs.</p>
+            </div>
+            <div class="works-filters" role="group" aria-label="Filter projects by platform">
               <button type="button" class="filter-pill is-active" data-filter="all">All</button>
-              <button type="button" class="filter-pill" data-filter="kotlin">Kotlin</button>
-              <button type="button" class="filter-pill" data-filter="python">Python</button>
-              <button type="button" class="filter-pill" data-filter="web">Web / Stack</button>
-              <button type="button" class="filter-pill" data-filter="releases">Releases</button>
+              <button type="button" class="filter-pill" data-filter="desktop">Desktop</button>
+              <button type="button" class="filter-pill" data-filter="android">Android</button>
+              <button type="button" class="filter-pill" data-filter="web">Web</button>
             </div>
           </div>
 
@@ -420,7 +421,7 @@
 
               <div class="stats-row">
                 <div>
-                  <div class="stat-value" id="statRepos">04</div>
+                  <div class="stat-value" id="statRepos">05</div>
                   <div class="stat-label">Public Repos</div>
                 </div>
                 <div>
@@ -428,8 +429,8 @@
                   <div class="stat-label">GitHub Stars</div>
                 </div>
                 <div>
-                  <div class="stat-value" id="statReleases">06</div>
-                  <div class="stat-label">Recent Releases</div>
+                  <div class="stat-value" id="statReleases">18</div>
+                  <div class="stat-label">Shipped Releases</div>
                 </div>
               </div>
 
@@ -443,17 +444,22 @@
         </div>
       </section>
 
-      <!-- 8. SHIPPED RELEASES (Hairline rows mirroring Nothin' awards band) -->
-      <section class="section-proof" id="releases" aria-label="Latest GitHub releases">
+      <!-- 8. UPDATE LOGS (Releases & recent commits across all repos) -->
+      <section class="section-proof" id="releases" aria-label="Project update logs and GitHub releases">
         <div class="container">
           <div class="proof-grid">
             <div class="proof-label-col">
-              <div class="proof-label">( Shipped releases )</div>
+              <div class="proof-label">( Update logs )</div>
+              <p class="mono mono-muted" style="line-height:1.6;max-width:26ch">Latest releases &amp; updates across every GitHub project.</p>
               <a href="https://github.com/Mansoor9635?tab=repositories" target="_blank" rel="noopener noreferrer" class="proof-sublink">
                 All repositories ↗
               </a>
             </div>
-            <div class="proof-rows reveal-fade" id="releasesList"></div>
+            <div class="reveal-fade">
+              <div class="logs-toolbar" id="logFilters" role="group" aria-label="Filter update logs by project"></div>
+              <div class="proof-rows" id="releasesList"></div>
+              <div class="logs-more-wrap" id="logsMoreWrap"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -631,13 +637,13 @@
         </div>
         <div class="assistant-messages" id="assistantMessages">
           <div class="chat-bubble chat-bubble--bot">
-            Hey! Ask me about Mansoor's prompt engineering &amp; UI/UX work, PrismPDF Studio, TubeForge Studio, stack, or contact email.
+            Hey! Ask me about ShotSense, PrismPDF Studio, TubeForge Studio, recent update logs, stack, or contact info.
           </div>
         </div>
         <div class="chat-prompts">
+          <button type="button" class="chat-chip">What is ShotSense?</button>
           <button type="button" class="chat-chip">Tell me about PrismPDF</button>
           <button type="button" class="chat-chip">TubeForge features</button>
-          <button type="button" class="chat-chip">Core tech stack</button>
           <button type="button" class="chat-chip">How to contact</button>
         </div>
         <form class="assistant-form" id="assistantForm">
@@ -648,6 +654,6 @@
       </div>
     </div>
 
-    <script type="module" src="./js/app.js?v=1.1.0"></script>
+    <script type="module" src="./js/app.js?v=1.2.0"></script>
   </body>
 </html>
