@@ -1,81 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none" role="img" aria-label="Mansoor Portfolio interactive 3D emerald WebGL poster">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none" role="img" aria-label="Mansoor Portfolio interactive 3D emerald WebGL poster">
   <defs>
-    <radialGradient id="pwGlow1" cx="62%" cy="46%" r="54%">
-      <stop stop-color="#00e87b" stop-opacity="0.48" />
-      <stop offset="0.45" stop-color="#0b5d38" stop-opacity="0.28" />
+    <radialGradient id="pwGlow" cx="50%" cy="50%" r="48%">
+      <stop stop-color="#00e87b" stop-opacity="0.42" />
+      <stop offset="0.46" stop-color="#0b5d38" stop-opacity="0.22" />
       <stop offset="1" stop-color="#040a06" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="pwGlow2" cx="28%" cy="68%" r="45%">
-      <stop stop-color="#5cffb0" stop-opacity="0.22" />
-      <stop offset="1" stop-color="#040a06" stop-opacity="0" />
-    </radialGradient>
-    <linearGradient id="pwCard" x1="180" y1="140" x2="1020" y2="760" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0c281a" stop-opacity="0.92" />
-      <stop offset="0.55" stop-color="#05130c" stop-opacity="0.96" />
-      <stop offset="1" stop-color="#040a06" stop-opacity="0.98" />
+    <linearGradient id="pwFrame" x1="220" y1="120" x2="980" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0f3321" stop-opacity="0.88" />
+      <stop offset="1" stop-color="#05110b" stop-opacity="0.96" />
     </linearGradient>
-    <linearGradient id="pwRim" x1="160" y1="130" x2="1040" y2="770" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#c2ffdf" stop-opacity="0.65" />
-      <stop offset="0.45" stop-color="#00e87b" stop-opacity="0.5" />
-      <stop offset="1" stop-color="#0b5d38" stop-opacity="0.25" />
+    <linearGradient id="pwStroke" x1="220" y1="120" x2="980" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c2ffdf" stop-opacity="0.8" />
+      <stop offset="0.5" stop-color="#00e87b" stop-opacity="0.65" />
+      <stop offset="1" stop-color="#0b5d38" stop-opacity="0.3" />
     </linearGradient>
-    <linearGradient id="pwWave" x1="200" y1="520" x2="1000" y2="340" gradientUnits="userSpaceOnUse">
+    <linearGradient id="pwWave" x1="290" y1="420" x2="910" y2="290" gradientUnits="userSpaceOnUse">
       <stop stop-color="#0b5d38" />
-      <stop offset="0.45" stop-color="#00e87b" />
+      <stop offset="0.5" stop-color="#00e87b" />
       <stop offset="1" stop-color="#c2ffdf" />
     </linearGradient>
-    <pattern id="pwGrid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <circle cx="24" cy="24" r="1.4" fill="#eaf3ec" fill-opacity="0.09" />
+    <pattern id="pwGrid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <circle cx="22" cy="22" r="1.2" fill="#eaf3ec" fill-opacity="0.08" />
     </pattern>
   </defs>
 
-  <!-- Deep obsidian-forest backdrop -->
-  <rect width="1200" height="900" fill="#040a06" />
-  <rect width="1200" height="900" fill="url(#pwGlow1)" />
-  <rect width="1200" height="900" fill="url(#pwGlow2)" />
-  <rect width="1200" height="900" fill="url(#pwGrid)" />
+  <rect width="1200" height="750" fill="#040a06" />
+  <rect width="1200" height="750" fill="url(#pwGlow)" />
+  <rect width="1200" height="750" fill="url(#pwGrid)" />
 
-  <!-- Floating diagonal glass monolith slab -->
-  <g transform="rotate(-4 600 450)">
-    <rect x="150" y="135" width="900" height="630" rx="34" fill="#000000" fill-opacity="0.45" transform="translate(22 36)" />
-    <rect x="150" y="135" width="900" height="630" rx="34" fill="url(#pwCard)" stroke="url(#pwRim)" stroke-width="2" />
+  <line x1="600" y1="0" x2="600" y2="750" stroke="#00e87b" stroke-opacity="0.12" stroke-dasharray="6 10" />
+  <line x1="0" y1="375" x2="1200" y2="375" stroke="#00e87b" stroke-opacity="0.12" stroke-dasharray="6 10" />
 
-    <!-- Top micro chrome bar -->
-    <circle cx="206" cy="184" r="6" fill="#00e87b" />
-    <circle cx="230" cy="184" r="6" fill="#eaf3ec" fill-opacity="0.24" />
-    <circle cx="254" cy="184" r="6" fill="#eaf3ec" fill-opacity="0.14" />
-    <line x1="150" y1="218" x2="1050" y2="218" stroke="#eaf3ec" stroke-opacity="0.12" stroke-width="1.5" />
+  <!-- Floating glass slab matching ShotSense exact geometry -->
+  <rect x="255" y="135" width="690" height="450" rx="28" fill="#000000" fill-opacity="0.45" transform="translate(14 22)" />
+  <rect x="255" y="135" width="690" height="450" rx="28" fill="url(#pwFrame)" stroke="url(#pwStroke)" stroke-width="2" />
 
-    <!-- Bioluminescent plasma orbital rings -->
-    <ellipse cx="620" cy="480" rx="310" ry="120" stroke="#00e87b" stroke-opacity="0.32" stroke-width="1.8" transform="rotate(-14 620 480)" />
-    <ellipse cx="620" cy="480" rx="250" ry="92" stroke="#c2ffdf" stroke-opacity="0.22" stroke-width="1.3" transform="rotate(18 620 480)" />
-    <ellipse cx="620" cy="480" rx="185" ry="185" stroke="#00e87b" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="6 10" />
+  <!-- Orbital rings & emerald plasma ribbons -->
+  <ellipse cx="600" cy="360" rx="240" ry="88" stroke="#00e87b" stroke-opacity="0.34" stroke-width="2" transform="rotate(-14 600 360)" />
+  <ellipse cx="600" cy="360" rx="190" ry="70" stroke="#c2ffdf" stroke-opacity="0.22" stroke-width="1.4" transform="rotate(18 600 360)" />
+  <path d="M295 405 C395 275, 510 470, 605 340 C705 205, 815 430, 905 305" stroke="url(#pwWave)" stroke-width="6" stroke-linecap="round" />
 
-    <!-- Sculpted emerald wave ribbons -->
-    <path d="M190 500 C320 350, 470 610, 620 445 C770 280, 900 540, 1015 390" stroke="url(#pwWave)" stroke-width="6" stroke-linecap="round" opacity="0.9" />
-    <path d="M190 535 C340 400, 480 645, 625 480 C775 315, 905 565, 1015 430" stroke="#00e87b" stroke-opacity="0.42" stroke-width="2.5" stroke-linecap="round" />
-    <path d="M190 465 C310 315, 465 570, 615 410 C760 255, 895 505, 1015 355" stroke="#c2ffdf" stroke-opacity="0.28" stroke-width="1.8" stroke-linecap="round" />
-
-    <!-- Central geometric wireframe icosahedron motif -->
-    <g transform="translate(620 470)" stroke="#c2ffdf" stroke-width="1.6" stroke-opacity="0.72">
-      <polygon points="0,-96 86,-42 86,42 0,96 -86,42 -86,-42" fill="#00e87b" fill-opacity="0.1" />
-      <polygon points="0,-96 52,0 -52,0" fill="#c2ffdf" fill-opacity="0.14" />
-      <polygon points="0,96 52,0 -52,0" fill="#0b5d38" fill-opacity="0.32" />
-      <line x1="-86" y1="-42" x2="0" y2="-96" />
-      <line x1="86" y1="-42" x2="52" y2="0" />
-      <line x1="-86" y1="-42" x2="-52" y2="0" />
-      <line x1="86" y1="42" x2="52" y2="0" />
-      <line x1="-86" y1="42" x2="-52" y2="0" />
-      <circle cx="0" cy="-96" r="4.5" fill="#00e87b" stroke="none" />
-      <circle cx="86" cy="-42" r="4" fill="#c2ffdf" stroke="none" />
-      <circle cx="-86" cy="-42" r="4" fill="#c2ffdf" stroke="none" />
-      <circle cx="0" cy="96" r="4.5" fill="#00e87b" stroke="none" />
-      <circle cx="52" cy="0" r="3.5" fill="#00e87b" stroke="none" />
-      <circle cx="-52" cy="0" r="3.5" fill="#00e87b" stroke="none" />
-    </g>
-
-    <!-- Bottom typographic accent inside slab -->
-    <text x="208" y="704" font-family="Syne, Bricolage Grotesque, sans-serif" font-weight="800" font-size="68" letter-spacing="-3" fill="#eaf3ec" fill-opacity="0.92">M<tspan fill="#00e87b">.</tspan></text>
-    <text x="992" y="694" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" letter-spacing="3" fill="#7d9987">WEBGL · THREE.JS · GLSL</text>
+  <!-- Central bold wireframe icosahedron + shutter core -->
+  <g transform="translate(600 360)" stroke="#00e87b" stroke-width="6" stroke-linejoin="round">
+    <polygon points="0,-104 92,-46 92,46 0,104 -92,46 -92,-46" fill="#04150d" fill-opacity="0.72" />
+    <polygon points="0,-104 54,0 -54,0" stroke="#c2ffdf" stroke-width="2.6" fill="#00e87b" fill-opacity="0.16" />
+    <polygon points="0,104 54,0 -54,0" stroke="#00e87b" stroke-opacity="0.6" stroke-width="2.2" fill="#0b5d38" fill-opacity="0.3" />
+    <line x1="-92" y1="-46" x2="-54" y2="0" stroke-width="2.2" stroke="#c2ffdf" stroke-opacity="0.55" />
+    <line x1="92" y1="-46" x2="54" y2="0" stroke-width="2.2" stroke="#c2ffdf" stroke-opacity="0.55" />
+    <line x1="-92" y1="46" x2="-54" y2="0" stroke-width="2.2" stroke="#00e87b" stroke-opacity="0.5" />
+    <line x1="92" y1="46" x2="54" y2="0" stroke-width="2.2" stroke="#00e87b" stroke-opacity="0.5" />
+    <circle cx="0" cy="0" r="14" fill="#eaf3ec" stroke="none" />
   </g>
+
+  <!-- Floating single-capsule 3D mode bar matching ShotSense -->
+  <rect x="370" y="612" width="460" height="62" rx="31" fill="#071810" fill-opacity="0.92" stroke="#00e87b" stroke-opacity="0.45" stroke-width="1.8" />
+  <rect x="404" y="627" width="110" height="32" rx="16" fill="#00e87b" />
+  <text x="459" y="648" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#040a06">MORPH</text>
+  <text x="588" y="648" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="#c2ffdf">CRYSTAL</text>
+  <text x="724" y="648" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="#84a08e">WIRE</text>
+
+  <text x="600" y="92" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" letter-spacing="4" fill="#7d9987">WEBGL · THREE.JS · GLSL</text>
 </svg>

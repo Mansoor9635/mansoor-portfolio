@@ -3,11 +3,11 @@
    Interactive Contact Mail Modal, Live GitHub UI, Audio & Custom Cursor
    ========================================================================== */
 
-import { PROFILE, LANGUAGE_COLORS, REEL_SLIDES, FAQS } from "./data.js?v=1.4.0";
-import { getInitialSnapshot, syncLiveGitHub } from "./github.js?v=1.4.0";
-import { initHeroShader } from "./shaders.js?v=1.4.0";
-import { initLabScene } from "./scene-lab.js?v=1.4.0";
-import { initCollageScene } from "./scene-collage.js?v=1.4.0";
+import { PROFILE, LANGUAGE_COLORS, REEL_SLIDES, FAQS } from "./data.js?v=1.5.0";
+import { getInitialSnapshot, syncLiveGitHub } from "./github.js?v=1.5.0";
+import { initHeroShader } from "./shaders.js?v=1.5.0";
+import { initLabScene } from "./scene-lab.js?v=1.5.0";
+import { initCollageScene } from "./scene-collage.js?v=1.5.0";
 
 const BASE_TITLE = "Syed Mansoor Akhter — Prompt Engineer, UI/UX Designer & Engineer";
 const ARROW_SVG = `<svg viewBox="0 0 18 14" fill="none" aria-hidden="true"><path d="M1 7h15M10.5 1.5L16 7l-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -156,10 +156,10 @@ function formatBytesPct(bytes, total) {
 }
 
 function getRepoLogo(repoName) {
-  if (repoName === "ShotSense") return "./assets/logos/shotsense-logo.svg?v=1.4.0";
-  if (repoName === "prism-pdf-studio") return "./assets/logos/prism-pdf-logo.svg?v=1.4.0";
-  if (repoName === "tubeforge-studio") return "./assets/logos/tubeforge-logo.svg?v=1.4.0";
-  return "./assets/logos/mansoor-logo.svg?v=1.4.0";
+  if (repoName === "ShotSense") return "./assets/logos/shotsense-logo.svg?v=1.5.0";
+  if (repoName === "prism-pdf-studio") return "./assets/logos/prism-pdf-logo.svg?v=1.5.0";
+  if (repoName === "tubeforge-studio") return "./assets/logos/tubeforge-logo.svg?v=1.5.0";
+  return "./assets/logos/mansoor-logo.svg?v=1.5.0";
 }
 
 function renderWorks() {

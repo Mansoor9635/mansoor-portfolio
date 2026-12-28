@@ -3,9 +3,9 @@
    Merges repos, stars, languages, releases & commit logs across ALL repos.
    ========================================================================== */
 
-import { PROFILE, FEATURED_PROJECTS } from "./data.js?v=1.4.0";
+import { PROFILE, FEATURED_PROJECTS } from "./data.js?v=1.5.0";
 
-const CACHE_KEY = "mansoor9635_gh_cache_v3";
+const CACHE_KEY = "mansoor9635_gh_cache_v4";
 const CACHE_TTL_MS = 30 * 60 * 1000;
 const API_BASE = "https://api.github.com";
 

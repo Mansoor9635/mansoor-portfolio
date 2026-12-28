@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none" role="img" aria-label="TubeForge Studio media downloader and converter poster">
+  <defs>
+    <radialGradient id="tfpGlow" cx="50%" cy="50%" r="48%">
+      <stop stop-color="#00e87b" stop-opacity="0.42" />
+      <stop offset="0.46" stop-color="#0b5d38" stop-opacity="0.22" />
+      <stop offset="1" stop-color="#040a06" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="tfpFrame" x1="220" y1="120" x2="980" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0f3321" stop-opacity="0.88" />
+      <stop offset="1" stop-color="#05110b" stop-opacity="0.96" />
+    </linearGradient>
+    <linearGradient id="tfpStroke" x1="220" y1="120" x2="980" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c2ffdf" stop-opacity="0.8" />
+      <stop offset="0.5" stop-color="#00e87b" stop-opacity="0.65" />
+      <stop offset="1" stop-color="#0b5d38" stop-opacity="0.3" />
+    </linearGradient>
+    <linearGradient id="tfpWave" x1="300" y1="360" x2="900" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00e87b" stop-opacity="0" />
+      <stop offset="0.25" stop-color="#00e87b" stop-opacity="0.65" />
+      <stop offset="0.5" stop-color="#c2ffdf" stop-opacity="0.9" />
+      <stop offset="0.75" stop-color="#00e87b" stop-opacity="0.65" />
+      <stop offset="1" stop-color="#00e87b" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="tfpGrid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <circle cx="22" cy="22" r="1.2" fill="#eaf3ec" fill-opacity="0.08" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="750" fill="#040a06" />
+  <rect width="1200" height="750" fill="url(#tfpGlow)" />
+  <rect width="1200" height="750" fill="url(#tfpGrid)" />
+
+  <line x1="600" y1="0" x2="600" y2="750" stroke="#00e87b" stroke-opacity="0.12" stroke-dasharray="6 10" />
+  <line x1="0" y1="375" x2="1200" y2="375" stroke="#00e87b" stroke-opacity="0.12" stroke-dasharray="6 10" />
+
+  <!-- Floating glass slab matching ShotSense exact geometry -->
+  <rect x="255" y="135" width="690" height="450" rx="28" fill="#000000" fill-opacity="0.45" transform="translate(14 22)" />
+  <rect x="255" y="135" width="690" height="450" rx="28" fill="url(#tfpFrame)" stroke="url(#tfpStroke)" stroke-width="2" />
+
+  <!-- Horizontal audio/video waveform ribbons behind media player -->
+  <path d="M292 360 C350 300, 405 420, 462 360 C510 308, 560 400, 600 360 C640 320, 690 412, 738 360 C795 300, 850 420, 908 360" stroke="url(#tfpWave)" stroke-width="4" stroke-linecap="round" />
+  <path d="M292 360 C355 405, 410 315, 470 360 C520 398, 565 322, 600 360 C635 398, 680 322, 730 360 C790 405, 845 315, 908 360" stroke="#00e87b" stroke-opacity="0.32" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Central TubeForge rounded media squircle + bold play core -->
+  <rect x="448" y="242" width="304" height="236" rx="58" fill="#04150d" fill-opacity="0.82" stroke="#00e87b" stroke-width="10" />
+  <rect x="466" y="260" width="268" height="200" rx="44" stroke="#c2ffdf" stroke-opacity="0.2" stroke-width="1.5" />
+  <path d="M560 306L664 360L560 414V306Z" stroke="#00e87b" stroke-width="11" stroke-linejoin="round" fill="#00e87b" fill-opacity="0.1" />
+  <circle cx="592" cy="360" r="18" fill="#eaf3ec" />
+
+  <!-- Subtle download indicator ticks on slab corners -->
+  <path d="M312 192H358M312 208H340" stroke="#00e87b" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round" />
+  <circle cx="876" cy="198" r="7" fill="#00e87b" />
+  <path d="M842 528H888" stroke="#c2ffdf" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round" />
+  <path d="M312 528H388" stroke="#00e87b" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Floating single-capsule format/converter pill bar matching ShotSense -->
+  <rect x="370" y="612" width="460" height="62" rx="31" fill="#071810" fill-opacity="0.92" stroke="#00e87b" stroke-opacity="0.45" stroke-width="1.8" />
+  <rect x="404" y="627" width="84" height="32" rx="16" fill="#00e87b" fill-opacity="0.18" stroke="#00e87b" stroke-width="1.5" />
+  <text x="446" y="648" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="#c2ffdf">MP4</text>
+  <text x="536" y="648" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="#84a08e">FLAC</text>
+  <text x="614" y="648" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="#84a08e">WEBM</text>
+  <rect x="668" y="627" width="132" height="32" rx="16" fill="#00e87b" />
+  <text x="734" y="648" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#040a06">13 FORMATS</text>
+
+  <text x="600" y="92" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" letter-spacing="4" fill="#7d9987">FASTAPI · YT-DLP · FFMPEG 7.1.1</text>
+</svg>
